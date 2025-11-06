@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hacker News 中文翻译站</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🚀 Hacker News 中文翻译站</h1>
+      <p class="subtitle">实时翻译Hacker News热门新闻</p>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-label">总新闻数:</span>
+        <span class="stat-value" id="totalNews">-</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">已翻译:</span>
+        <span class="stat-value" id="translatedNews">-</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">待翻译:</span>
+        <span class="stat-value" id="untranslatedNews">-</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" onclick="refreshNews()">🔄 刷新新闻</button>
+      <button class="btn btn-secondary" onclick="fetchNewNews()">📡 获取最新</button>
+      <button class="btn btn-secondary" onclick="translateNews()">🌐 补充翻译</button>
+    </div>
+
+    <div id="loading" class="loading">加载中...</div>
+    <div id="error" class="error" style="display: none;"></div>
+
+    <div id="newsList" class="news-list">
+      <!-- 新闻列表将通过JavaScript动态生成 -->
+    </div>
+
+    <div class="load-more">
+      <button class="btn btn-secondary" onclick="loadMore()">加载更多</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>数据来源: <a href="https://news.ycombinator.com" target="_blank">Hacker News</a></p>
+    <p>翻译服务: LibreTranslate</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
